@@ -181,7 +181,7 @@
     .art-window::before { content: ""; position: absolute; inset: -10px; border: 1px dashed rgba(65,51,44,.18); border-radius: 50%; }
     .art-canvas { width: 100%; height: 100%; display: grid; place-items: center; }
     .art-canvas svg { width: 100%; height: 100%; overflow: visible; }
-    .art-canvas .uploaded-art { width: 100%; height: 100%; object-fit: contain; position: relative; z-index: 2; mix-blend-mode: multiply; }
+    .art-canvas .uploaded-art, .art-canvas .generated-art { width: 100%; height: 100%; object-fit: contain; position: relative; z-index: 2; mix-blend-mode: multiply; }
     .box-side { position: absolute; inset: 0 0 0 64%; background: #c79252; border-left: 1px solid rgba(65,51,44,.18); display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .box-side::before { content: "三彩\A腾空马"; white-space: pre; font-family: var(--display); font-size: 19px; line-height: 1.45; writing-mode: vertical-rl; letter-spacing: .08em; }
     .box-side .seal { position: absolute; bottom: 18px; right: 18px; width: 30px; height: 30px; color: var(--paper-2); border-color: var(--paper-2); font-size: 12px; }
@@ -198,7 +198,7 @@
     .art-option:hover { border-color: var(--ink-soft); transform: translateY(-2px); }
     .art-option.active { border-color: var(--vermilion); box-shadow: inset 0 0 0 1px var(--vermilion); background: #fffaf2; }
     .art-thumb { height: 64px; background: #ead9c6; display: grid; place-items: center; margin-bottom: 7px; overflow: hidden; }
-    .art-thumb svg { width: 100%; height: 100%; }
+    .art-thumb svg, .art-thumb img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
     .art-option small { display: block; font-size: 11px; color: var(--ink); }
     .art-option span { display: block; font-size: 9px; color: var(--ink-soft); margin-top: 2px; }
     .control-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
@@ -417,14 +417,13 @@
 
   <script>
     const artOptions = [
-      { title: '奔月小人', note: '奔月 · 望远', tone: '松烟墨', svg: `<svg viewBox="0 0 300 210" aria-label="奔月小人"><g fill="none" stroke="#41332c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="227" cy="54" r="22" fill="#d6a35f" stroke="#a22b19"/><path d="M90 151c25-23 41-39 51-62 9-21 7-38 13-52 6-13 21-16 28-5 8 12-1 25-13 28"/><path d="M125 118c22 1 43 11 60 26"/><path d="M129 118l-25 32m24-28l29 28"/><path d="M151 88l-30-12m31 13l36-17"/><path d="M178 76c16-3 32 0 45 8"/><path d="M82 157c34-2 80 6 123 4"/></g><path d="M120 143c18 8 39 9 57 3" fill="none" stroke="#a22b19" stroke-width="4"/></svg>` },
-      { title: '捧月小人', note: '捧月 · 安静', tone: '印泥朱', svg: `<svg viewBox="0 0 300 210" aria-label="捧月小人"><g fill="none" stroke="#41332c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="219" cy="53" r="25" fill="#f0c887" stroke="#a22b19"/><path d="M119 149c5-23 12-41 27-54 15-13 32-15 44-3 13 12 10 34 1 50"/><path d="M139 102c17 5 32 14 46 26"/><path d="M132 112l-25 19m69-9l33 19"/><path d="M144 150l-23 26m65-27l24 25"/><path d="M103 131c14 3 27 1 39-5m43 7c14-6 27-7 42-3"/><path d="M91 181c49 8 103 7 154-1"/></g><path d="M116 145c26 12 55 13 83 0" fill="none" stroke="#a22b19" stroke-width="4"/></svg>` },
-      { title: '骑鹤小人', note: '骑鹤 · 远行', tone: '靛灰蓝', svg: `<svg viewBox="0 0 300 210" aria-label="骑鹤小人"><g fill="none" stroke="#41332c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M65 150c19-21 35-30 58-29 22 1 42 13 61 29 12 10 28 13 43 7-15-18-28-30-42-34"/><path d="M126 119c8-16 21-25 33-23 14 2 20 14 14 26"/><circle cx="151" cy="69" r="12" fill="#d6a35f"/><path d="M148 82l-7 27m7-20l27 10m-21 15l-33 18m30-18l30 17"/><path d="M85 164c31 6 75 7 118 1"/><path d="M209 123c12-12 25-15 37-11"/></g><path d="M102 138c29 16 55 16 79 2" fill="none" stroke="#4e6476" stroke-width="6"/><path d="M55 117c13-11 21-22 24-34" fill="none" stroke="#a22b19" stroke-width="3"/></svg>` },
-      { title: '小小行者', note: '行者 · 向前', tone: '杏陶色', svg: `<svg viewBox="0 0 300 210" aria-label="小小行者"><g fill="none" stroke="#41332c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="83" cy="67" r="13" fill="#d6a35f"/><path d="M82 81c-2 19 5 35 16 48m-9-36l-25 17m28-12l29 15m-25 4l-28 23m42-19l20 23"/><path d="M129 113c24-9 53-7 77 6 15 8 27 20 34 35"/><path d="M70 174c53 4 107 4 170-1"/><path d="M198 66c-22 8-36 19-41 34"/><circle cx="201" cy="60" r="25" fill="#f0c887" stroke="#a22b19"/></g><path d="M41 98c16 7 28 15 35 27" fill="none" stroke="#a22b19" stroke-width="4"/></svg>` },
-      { title: '听风小人', note: '听风 · 松弛', tone: '青瓷灰', svg: `<svg viewBox="0 0 300 210" aria-label="听风小人"><g fill="none" stroke="#41332c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="167" cy="59" r="13" fill="#d6a35f"/><path d="M165 73c-13 23-12 43 2 61m-3-41l-28-15m30 13l30-17m-28 48l-32 22m42-19l26 24"/><path d="M68 158c30-8 57-5 85 8 21 10 44 11 71 2"/><path d="M180 96c24-8 51-4 70 8"/><path d="M210 51c21 8 35 21 41 42"/><path d="M75 92c20 12 34 25 42 42"/></g><path d="M62 145c25 16 56 21 85 17" fill="none" stroke="#4e6476" stroke-width="4"/></svg>` },
-      { title: '抱月小人', note: '抱月 · 温柔', tone: '月灯金', svg: `<svg viewBox="0 0 300 210" aria-label="抱月小人"><g fill="none" stroke="#41332c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="211" cy="64" r="26" fill="#f0c887" stroke="#a22b19"/><circle cx="104" cy="67" r="13" fill="#d6a35f"/><path d="M103 81c-5 20 0 37 15 51m-9-40l-28-6m31 19l28 7m-20 20l-28 22m41-20l24 18"/><path d="M141 109c15-14 30-20 44-17 11 3 18 14 17 26-2 15-17 23-34 21"/><path d="M70 177c55 4 108 3 164-2"/><path d="M154 97c18 12 31 26 41 42"/></g><path d="M95 121c23 7 43 6 59-3" fill="none" stroke="#a22b19" stroke-width="4"/></svg>` }
+      { title: '奔月小人', note: '奔月 · 望远', tone: '松烟墨', src: '/public/assets/little-figures/running-moon.png' },
+      { title: '提灯小人', note: '提灯 · 夜行', tone: '靛灰蓝', src: '/public/assets/little-figures/lantern-walker.png' },
+      { title: '望月小人', note: '望月 · 安静', tone: '青瓷灰', src: '/public/assets/little-figures/looking-moon.png' },
+      { title: '读卷小人', note: '读卷 · 自在', tone: '杏陶色', src: '/public/assets/little-figures/scroll-reader.png' },
+      { title: '伴猫小人', note: '伴猫 · 漫步', tone: '印泥朱', src: '/public/assets/little-figures/cat-companion.png' },
+      { title: '举马小人', note: '举马 · 珍藏', tone: '月灯金', src: '/public/assets/little-figures/ceramic-horse.png' }
     ];
-
     const artCanvas = document.getElementById('artCanvas');
     const artOptionsEl = document.getElementById('artOptions');
     const selectedTitle = document.getElementById('selectedTitle');
@@ -435,7 +434,7 @@
     function renderArt(index) {
       currentIndex = index;
       const item = artOptions[index];
-      artCanvas.innerHTML = item.svg;
+      artCanvas.innerHTML = `<img class="generated-art" src="${item.src}" alt="${item.title}" />`;
       selectedTitle.textContent = item.title;
       selectedNote.textContent = `已选择 · ${item.title} / ${item.tone}`;
       objectNote.textContent = item.note;
@@ -446,7 +445,7 @@
       const button = document.createElement('button');
       button.className = 'art-option';
       button.type = 'button';
-      button.innerHTML = `<div class="art-thumb">${item.svg}</div><small>${item.title}</small><span>${item.tone}</span>`;
+      button.innerHTML = `<div class="art-thumb"><img src="${item.src}" alt="" /></div><small>${item.title}</small><span>${item.tone}</span>`;
       button.addEventListener('click', () => renderArt(index));
       artOptionsEl.appendChild(button);
     });
@@ -491,6 +490,9 @@
   </script>
 </body>
 </html>
+
+
+
 
 
 
