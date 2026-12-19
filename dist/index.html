@@ -174,7 +174,9 @@
     .customizer { position: relative; min-height: 520px; display: grid; place-items: center; }
     .customizer-shadow { position: absolute; width: 70%; height: 34px; bottom: 41px; border-radius: 50%; background: rgba(81, 54, 37, .18); filter: blur(16px); }
     .box-object { position: relative; z-index: 1; width: min(500px, 90%); aspect-ratio: 1.42 / 1; background: #d7ae7e; box-shadow: 18px 23px 0 rgba(65,51,44,.13), 0 25px 50px rgba(66,46,34,.2); transform: rotate(-5deg); border-radius: 3px; }
+    .box-object[data-product="blue"] { background: #4e6476; box-shadow: 18px 23px 0 rgba(48,52,72,.16), 0 25px 50px rgba(48,52,72,.22); transform: rotate(3deg); }
     .box-lid { position: absolute; inset: 0 36% 0 0; background: #e9dbcb; border: 1px solid rgba(65,51,44,.13); padding: 27px 22px; overflow: hidden; }
+    .box-object[data-product="blue"] .box-lid { background: #d8e1dc; }
     .box-lid::before { content: "西博造物"; position: absolute; top: 17px; left: 20px; font-family: var(--display); font-size: 16px; letter-spacing: .08em; }
     .box-lid::after { content: "可替换画作"; position: absolute; left: 21px; bottom: 18px; font-size: 9px; letter-spacing: .2em; color: var(--ink-soft); writing-mode: vertical-rl; }
     .art-window { position: absolute; inset: 53px 30px 56px 45px; display: grid; place-items: center; }
@@ -183,13 +185,19 @@
     .art-canvas svg { width: 100%; height: 100%; overflow: visible; }
     .art-canvas .uploaded-art, .art-canvas .generated-art { width: 100%; height: 100%; object-fit: contain; position: relative; z-index: 2; mix-blend-mode: multiply; }
     .box-side { position: absolute; inset: 0 0 0 64%; background: #c79252; border-left: 1px solid rgba(65,51,44,.18); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .box-object[data-product="blue"] .box-side { background: #303448; }
     .box-side::before { content: "三彩\A腾空马"; white-space: pre; font-family: var(--display); font-size: 19px; line-height: 1.45; writing-mode: vertical-rl; letter-spacing: .08em; }
+    .box-object[data-product="blue"] .box-side::before { content: "蓝釉\A驳骊"; }
     .box-side .seal { position: absolute; bottom: 18px; right: 18px; width: 30px; height: 30px; color: var(--paper-2); border-color: var(--paper-2); font-size: 12px; }
     .box-rim { position: absolute; inset: -7px -8px; border: 1px solid rgba(65,51,44,.14); pointer-events: none; }
     .object-note { position: absolute; z-index: 2; left: 8%; bottom: 11px; transform: rotate(-8deg); padding: 10px 12px; background: #fbf4e7; box-shadow: 4px 7px 12px rgba(65,51,44,.12); font-family: var(--display); font-size: 15px; }
     .object-note::after { content: ""; position: absolute; width: 48px; height: 1px; background: var(--ink-soft); right: -39px; top: 46%; transform: rotate(-12deg); transform-origin: left; }
     .customizer-controls { border-left: 1px solid var(--line); padding-left: 42px; }
     .customizer-controls h3 { font-family: var(--display); font-weight: 500; font-size: 32px; line-height: 1.25; margin: 10px 0 12px; }
+    .product-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; }
+    .product-switch { border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-soft); padding: 8px 12px; font-size: 11px; transition: .25s ease; }
+    .product-switch:hover { border-color: var(--ink); color: var(--ink); }
+    .product-switch.active { background: var(--ink); color: var(--paper-2); border-color: var(--ink); }
     .customizer-controls > p { color: var(--ink-soft); font-size: 13px; max-width: 400px; margin: 0 0 26px; }
     .control-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-size: 11px; color: var(--ink-soft); letter-spacing: .12em; }
     .control-label strong { color: var(--ink); font-size: 14px; letter-spacing: .03em; }
@@ -225,6 +233,7 @@
     .photo-masks { background-image: url("/public/assets/products/masks.jpg"); }
     .photo-gold { background-image: url("/public/assets/products/gold.jpg"); }
     .photo-store { background-image: url("/public/assets/products/store.jpg"); }
+    .photo-blue-box { background-image: url("/public/assets/products/blue-glaze-change-box.png"); }
     .product-info { padding: 16px 18px 19px; display: flex; justify-content: space-between; gap: 10px; align-items: end; }
     .product-info h3 { font-family: var(--display); font-weight: 500; font-size: 23px; line-height: 1.2; margin: 0; }
     .product-info p { font-size: 11px; color: var(--ink-soft); margin: 6px 0 0; }
@@ -365,7 +374,7 @@
           <div class="atelier-grid">
             <div class="customizer reveal">
               <div class="customizer-shadow"></div>
-              <div class="box-object" id="boxObject">
+              <div class="box-object" id="boxObject" data-product="horse">
                 <div class="box-rim"></div>
                 <div class="box-lid"><div class="art-window"><div class="art-canvas" id="artCanvas"></div></div></div>
                 <div class="box-side"><span class="seal">西博</span></div>
@@ -374,8 +383,12 @@
             </div>
             <div class="customizer-controls reveal">
               <span class="eyebrow">Choose your little figure</span>
-              <h3>挑一幅，放进你的<br />“三彩腾空马”。</h3>
-              <p>这是一件可替换画作的收藏盒。每次打开，都可以是同一件器物，也可以是不同的故事。</p>
+              <div class="product-switcher" role="tablist" aria-label="选择可替换画作文创">
+                <button class="product-switch active" type="button" data-product="horse" role="tab" aria-selected="true">01 三彩·腾空马</button>
+                <button class="product-switch" type="button" data-product="blue" role="tab" aria-selected="false">02 蓝釉·驳骊画匣</button>
+              </div>
+              <h3>挑一幅，放进你的<br /><span id="customizerProductName">“三彩腾空马”</span>。</h3>
+              <p id="customizerProductDescription">这是一件可替换画作的收藏盒。每次打开，都可以是同一件器物，也可以是不同的故事。</p>
               <div class="control-label"><span>选择画作</span><strong id="selectedTitle">奔月小人</strong></div>
               <div class="art-options" id="artOptions"></div>
               <div class="control-actions">
@@ -394,10 +407,11 @@
           <div class="collection-filter reveal" role="tablist" aria-label="藏品筛选"><button class="filter-btn active" data-filter="全部">全部</button><button class="filter-btn" data-filter="可替换画作">可替换画作</button><button class="filter-btn" data-filter="立体器物">立体器物</button><button class="filter-btn" data-filter="灯具与空间">灯具与空间</button></div>
           <div class="product-grid" id="productGrid">
             <article class="product-card reveal" data-kind="可替换画作"><div class="product-photo photo-hero"></div><div class="product-info"><div><h3>三彩·腾空马</h3><p>可替换画作 · 收藏盒</p></div><span class="product-number">01</span></div></article>
-            <article class="product-card reveal" data-kind="可替换画作"><div class="product-photo photo-pink"></div><div class="product-info"><div><h3>飞天·留白盒</h3><p>可替换画作 · 书签套装</p></div><span class="product-number">02</span></div></article>
-            <article class="product-card reveal" data-kind="立体器物"><div class="product-photo photo-masks"></div><div class="product-info"><div><h3>面面相趣</h3><p>木雕印章 · 手作摆件</p></div><span class="product-number">03</span></div></article>
-            <article class="product-card reveal" data-kind="立体器物"><div class="product-photo photo-gold"></div><div class="product-info"><div><h3>花开见宝</h3><p>金彩纹样 · 桌面器物</p></div><span class="product-number">04</span></div></article>
-            <article class="product-card reveal" data-kind="灯具与空间"><div class="product-photo photo-store"></div><div class="product-info"><div><h3>小雁塔·夜灯</h3><p>空间灯具 · 博物馆夜游</p></div><span class="product-number">05</span></div></article>
+            <article class="product-card reveal" data-kind="可替换画作"><div class="product-photo photo-blue-box"></div><div class="product-info"><div><h3>蓝釉·驳骊画匣</h3><p>可替换画作 · 折页画匣</p></div><span class="product-number">02</span></div></article>
+            <article class="product-card reveal" data-kind="可替换画作"><div class="product-photo photo-pink"></div><div class="product-info"><div><h3>飞天·留白盒</h3><p>可替换画作 · 书签套装</p></div><span class="product-number">03</span></div></article>
+            <article class="product-card reveal" data-kind="立体器物"><div class="product-photo photo-masks"></div><div class="product-info"><div><h3>面面相趣</h3><p>木雕印章 · 手作摆件</p></div><span class="product-number">04</span></div></article>
+            <article class="product-card reveal" data-kind="立体器物"><div class="product-photo photo-gold"></div><div class="product-info"><div><h3>花开见宝</h3><p>金彩纹样 · 桌面器物</p></div><span class="product-number">05</span></div></article>
+            <article class="product-card reveal" data-kind="灯具与空间"><div class="product-photo photo-store"></div><div class="product-info"><div><h3>小雁塔·夜灯</h3><p>空间灯具 · 博物馆夜游</p></div><span class="product-number">06</span></div></article>
           </div>
         </div>
       </section>
@@ -435,7 +449,39 @@
     const selectedTitle = document.getElementById('selectedTitle');
     const selectedNote = document.getElementById('selectedNote');
     const objectNote = document.getElementById('objectNote');
+    const boxObject = document.getElementById('boxObject');
+    const customizerProductName = document.getElementById('customizerProductName');
+    const customizerProductDescription = document.getElementById('customizerProductDescription');
+    const products = {
+      horse: {
+        name: '“三彩腾空马”',
+        description: '这是一件可替换画作的收藏盒。每次打开，都可以是同一件器物，也可以是不同的故事。',
+        note: '腾空 · 自在'
+      },
+      blue: {
+        name: '“蓝釉驳骊画匣”',
+        description: '蓝釉驳骊画匣把画作藏在可抽换的纸面里，打开时是一只陶马，也是一幅新的小人画。',
+        note: '驳骊 · 逐风'
+      }
+    };
     let currentIndex = 0;
+
+    document.querySelectorAll('.product-switch').forEach(button => {
+      button.addEventListener('click', () => {
+        const product = button.dataset.product;
+        const config = products[product];
+        if (!config) return;
+        boxObject.dataset.product = product;
+        customizerProductName.textContent = config.name;
+        customizerProductDescription.textContent = config.description;
+        objectNote.textContent = config.note;
+        document.querySelectorAll('.product-switch').forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      });
+    });
 
     function renderArt(index) {
       currentIndex = index;
