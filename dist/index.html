@@ -175,7 +175,7 @@
     .customizer-shadow { position: absolute; width: 70%; height: 34px; bottom: 41px; border-radius: 50%; background: rgba(81, 54, 37, .18); filter: blur(16px); }
     .box-object { position: relative; z-index: 1; width: min(500px, 90%); aspect-ratio: 1.42 / 1; background: #d7ae7e; box-shadow: 18px 23px 0 rgba(65,51,44,.13), 0 25px 50px rgba(66,46,34,.2); transform: rotate(-5deg); border-radius: 3px; }
     .box-object[data-product="blue"] { background: #4e6476; box-shadow: 18px 23px 0 rgba(48,52,72,.16), 0 25px 50px rgba(48,52,72,.22); transform: rotate(3deg); }
-    .box-lid { position: absolute; inset: 0 36% 0 0; background: #e9dbcb; border: 1px solid rgba(65,51,44,.13); padding: 27px 22px; overflow: hidden; }
+    .box-lid { position: absolute; inset: 0 50% 0 0; background: #e9dbcb; border: 1px solid rgba(65,51,44,.13); padding: 27px 22px; overflow: hidden; }
     .box-object[data-product="blue"] .box-lid { background: #d8e1dc; }
     .box-lid::before { content: "西博造物"; position: absolute; top: 17px; left: 20px; font-family: var(--display); font-size: 16px; letter-spacing: .08em; }
     .box-lid::after { content: "可替换画作"; position: absolute; left: 21px; bottom: 18px; font-size: 9px; letter-spacing: .2em; color: var(--ink-soft); writing-mode: vertical-rl; }
@@ -184,11 +184,21 @@
     .art-canvas { width: 100%; height: 100%; display: grid; place-items: center; }
     .art-canvas svg { width: 100%; height: 100%; overflow: visible; }
     .art-canvas .uploaded-art, .art-canvas .generated-art { width: 100%; height: 100%; object-fit: contain; position: relative; z-index: 2; mix-blend-mode: multiply; }
-    .box-side { position: absolute; inset: 0 0 0 64%; background: #c79252; border-left: 1px solid rgba(65,51,44,.18); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .box-object[data-product="blue"] .box-side { background: #303448; }
-    .box-side::before { content: "三彩\A腾空马"; white-space: pre; font-family: var(--display); font-size: 19px; line-height: 1.45; writing-mode: vertical-rl; letter-spacing: .08em; }
-    .box-object[data-product="blue"] .box-side::before { content: "蓝釉\A驳骊"; }
-    .box-side .seal { position: absolute; bottom: 18px; right: 18px; width: 30px; height: 30px; color: var(--paper-2); border-color: var(--paper-2); font-size: 12px; }
+    .box-product-window { position: absolute; inset: 0 0 0 50%; background: rgba(199,146,82,.46); border-left: 1px solid rgba(65,51,44,.18); display: grid; place-items: center; overflow: hidden; }
+    .box-object[data-product="blue"] .box-product-window { background: rgba(78,100,118,.46); }
+    .box-product-window::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,.5); box-shadow: inset 0 0 18px rgba(255,255,255,.25); background: linear-gradient(135deg, rgba(255,255,255,.28), transparent 35%, rgba(255,255,255,.08)); pointer-events: none; z-index: 4; }
+    .product-tray { position: absolute; inset: 17px; background: rgba(250,236,211,.72); box-shadow: inset 0 0 0 1px rgba(65,51,44,.12), inset 0 14px 20px rgba(255,255,255,.22); }
+    .box-object[data-product="blue"] .product-tray { background: rgba(237,232,216,.78); }
+    .product-object { position: relative; z-index: 2; width: 94%; height: 84%; background-position: center; background-repeat: no-repeat; background-size: contain; filter: drop-shadow(0 12px 9px rgba(65,51,44,.26)); transition: background-image .3s ease, transform .3s ease; }
+    .product-object.sancai { background-image: url("/public/assets/products/sancai-horse-cutout.png"); }
+    .product-object.blue { background-image: url("/public/assets/products/blue-glaze-horse-cutout.png"); transform: scale(.82); }
+    .product-window-caption { position: absolute; z-index: 5; right: 12px; bottom: 12px; text-align: right; color: var(--ink); }
+    .product-window-caption span { display: block; font-size: 8px; letter-spacing: .16em; color: var(--ink-soft); }
+    .product-window-caption strong { display: block; margin-top: 2px; font-family: var(--display); font-weight: 500; font-size: 14px; }
+    .box-object[data-product="blue"] .product-window-caption { color: var(--paper-2); }
+    .box-object[data-product="blue"] .product-window-caption span { color: rgba(242,230,215,.65); }
+    .box-product-window .seal { position: absolute; z-index: 5; top: 15px; right: 15px; width: 30px; height: 30px; color: var(--vermilion); border-color: var(--vermilion); font-size: 12px; background: rgba(255,255,255,.6); }
+    .box-object[data-product="blue"] .box-product-window .seal { color: #efb36a; border-color: #efb36a; background: rgba(48,52,72,.6); }
     .box-rim { position: absolute; inset: -7px -8px; border: 1px solid rgba(65,51,44,.14); pointer-events: none; }
     .object-note { position: absolute; z-index: 2; left: 8%; bottom: 11px; transform: rotate(-8deg); padding: 10px 12px; background: #fbf4e7; box-shadow: 4px 7px 12px rgba(65,51,44,.12); font-family: var(--display); font-size: 15px; }
     .object-note::after { content: ""; position: absolute; width: 48px; height: 1px; background: var(--ink-soft); right: -39px; top: 46%; transform: rotate(-12deg); transform-origin: left; }
@@ -370,14 +380,19 @@
 
       <section class="section atelier" id="atelier">
         <div class="container">
-          <div class="section-heading reveal"><div><span class="eyebrow">The blank space</span><h2>换一幅画，<br />换一种心情。</h2></div><p>选择一幅西博造物的小人画，也可以上传你的图。预览会即时更新，留白就是你的创作台。</p></div>
+          <div class="section-heading reveal"><div><span class="eyebrow">The blank space</span><h2>换一幅画，<br />换一种心情。</h2></div><p>左侧是可以更换的画作，右侧用透明观察面看见盒内实物。选择一幅小人画，也可以上传你的图，预览会即时更新。</p></div>
           <div class="atelier-grid">
             <div class="customizer reveal">
               <div class="customizer-shadow"></div>
               <div class="box-object" id="boxObject" data-product="horse">
                 <div class="box-rim"></div>
                 <div class="box-lid"><div class="art-window"><div class="art-canvas" id="artCanvas"></div></div></div>
-                <div class="box-side"><span class="seal">西博</span></div>
+                <div class="box-product-window" id="productWindow">
+                  <div class="product-tray"></div>
+                  <div class="product-object sancai" id="productObject" role="img" aria-label="三彩腾空马"></div>
+                  <div class="product-window-caption"><span>透明观察面 · 盒内实物</span><strong id="productWindowName">三彩·腾空马</strong></div>
+                  <span class="seal">西博</span>
+                </div>
                 <div class="object-note" id="objectNote">腾空 · 自在</div>
               </div>
             </div>
@@ -450,18 +465,24 @@
     const selectedNote = document.getElementById('selectedNote');
     const objectNote = document.getElementById('objectNote');
     const boxObject = document.getElementById('boxObject');
+    const productObject = document.getElementById('productObject');
+    const productWindowName = document.getElementById('productWindowName');
     const customizerProductName = document.getElementById('customizerProductName');
     const customizerProductDescription = document.getElementById('customizerProductDescription');
     const products = {
       horse: {
         name: '“三彩腾空马”',
-        description: '这是一件可替换画作的收藏盒。每次打开，都可以是同一件器物，也可以是不同的故事。',
-        note: '腾空 · 自在'
+        description: '左侧画作可以随时更换，右侧透明观察面能看见盒内的三彩腾空马，让画面与实物彼此呼应。',
+        note: '腾空 · 自在',
+        windowName: '三彩·腾空马',
+        objectClass: 'sancai'
       },
       blue: {
         name: '“蓝釉驳骊画匣”',
-        description: '蓝釉驳骊画匣把画作藏在可抽换的纸面里，打开时是一只陶马，也是一幅新的小人画。',
-        note: '驳骊 · 逐风'
+        description: '左侧画作可以抽换，右侧透明观察面能看见蓝釉驳骊，让陶马的颜色与每一幅小人画产生呼应。',
+        note: '驳骊 · 逐风',
+        windowName: '蓝釉·驳骊',
+        objectClass: 'blue'
       }
     };
     let currentIndex = 0;
@@ -472,6 +493,9 @@
         const config = products[product];
         if (!config) return;
         boxObject.dataset.product = product;
+        productObject.className = `product-object ${config.objectClass}`;
+        productObject.setAttribute('aria-label', config.windowName);
+        productWindowName.textContent = config.windowName;
         customizerProductName.textContent = config.name;
         customizerProductDescription.textContent = config.description;
         objectNote.textContent = config.note;
